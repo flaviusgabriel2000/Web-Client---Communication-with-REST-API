@@ -1,0 +1,27 @@
+// Usturoi Flavius-Gabriel, 324CD
+// Client Web
+
+	Punctul de pornire al implementarii temei a fost scheletul de la
+laboratorul de HTTP, plus implementarea proprie a acestuia. La acesta am
+adaugat multe alte functionalitati, dar si modificari pentru a satisface
+cerintele din enuntul temei.
+	Odata pornit programul cu ./client sau make run, va astepta input
+de la tastatura. Cand se introduce una din comenzile cerute in enunt (in
+afara de comanda "exit"), clientul va incepe sa o interpreteze pentru a 
+putea interactiona cu serverul. Inainte de a forma cererea corespunzatoare
+(fie GET, POST sau DELETE), clientul va verifica validitatea comenzii si
+eventualele inputuri in urma deschiderii unui prompt dat de comanda respec-
+tiva. In cazul in care s-a introdus un format invalid (cum ar fi spatii
+in username/password sau string in loc de numar in campul "page_count" al
+unei carti), clientul va informa utilizatorul in acest sens si ii va soli-
+cita introducerea unui format valid. Astfel, se evita comunicarea inutila cu
+serverul ca in final sa se primeasca un mesaj de eroare din partea acestuia.
+	Daca datele introduse de catre utilizator sunt validate de catre client,
+acesta va forma cererea, o va transmite catre server, va interpreta raspunsul
+si va informa utilizatorul in acest sens.
+
+	Pentru parsarea raspunsurilor in format JSON primite de la server sau
+pentru formarea unui payload in format JSON am folosit biblioteca Parson propusa
+in enunt. Pentru implementarea functionalitatilor temei, a fost necesar sa utili-
+zez doar cateva functii puse la dispozitie de Parson, precum json_object_set_string(),
+json_serialize_to_string_pretty(), json_parse_string() etc.
